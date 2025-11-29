@@ -1,0 +1,7 @@
+.profile-card {
+    max-width: 450px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}

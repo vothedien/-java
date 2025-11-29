@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng tin - EV MARKET</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/header.css">
+    <link rel="stylesheet" href="/css/footer.css">
+    <link rel="stylesheet" href="/css/listing_create.css">
+</head>
+
+<body>
+
+<div th:replace="fragments/header :: header"></div>
+
+<section class="container py-4">
+
+    <h2 class="fw-bold mb-4">📢 Đăng tin</h2>
+
+    <!-- LOẠI TIN -->
+    <div class="form-group mb-4">
+        <label class="form-label fw-semibold">Loại tin</label>
+        <select id="listingType" class="form-select form-select-lg shadow-sm">
+            <option value="vehicle">Xe điện</option>
+            <option value="battery">Pin EV</option>
+        </select>
+    </div>
+
+    <!-- FORM XE ĐIỆN -->
+    <div id="formVehicle" class="listing-box shadow-sm p-4 mb-5 rounded-4 bg-white">
+        <h4 class="fw-bold mb-3 text-primary">
+            <i class="fa-solid fa-motorcycle me-2"></i>Đăng tin Xe điện
+        </h4>
+
+        <form method="post" enctype="multipart/form-data" th:action="@{/member/listings/create/vehicle}">
+            
+            <!-- THÔNG TIN XE -->
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Hãng xe</label>
+                    <input name="brand" class="form-control shadow-sm">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Model</label>
+                    <input name="model" class="form-control shadow-sm">
+                </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Loại xe</label>
+                    <input name="type" class="form-control shadow-sm">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Năm sản xuất</label>
+                    <input name="manufactureYear" type="number" class="form-control shadow-sm">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold">Số km đã đi</label>
+                    <input name="mileage" type="number" class="form-control shadow-sm">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Dung lượng pin (kWh)</label>
+                <input name="capacity" class="form-control shadow-sm">
+            </div>
+
+            <hr>
+
+            <!-- THÔNG TIN TIN ĐĂNG -->
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tiêu đề tin</label>
+                <input name="listingTitle" class="form-control shadow-sm">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Mô tả</label>
+                <textarea name="listingDescription" rows="4" class="form-control shadow-sm"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Giá bán (VNĐ)</label>
+                <input name="listingPrice" type="text" class="form-control shadow-sm price-input">
+            </div>
+
+            <!-- ẢNH -->
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Hình ảnh (tối đa 12 ảnh)</label>
+
+                <input id="imagesVehicle" name="images" type="file" multiple accept="image/*"
+                       class="form-control shadow-sm">
+
+                <div id="previewVehicle" class="image-preview-area mt-3"></div>
+            </div>
+
+            <button class="btn btn-warning px-4 py-2 fw-bold rounded-3">
+                <i class="fa-solid fa-cloud-upload-alt me-2"></i>Đăng tin Xe điện
+            </button>
+        </form>
+    </div>
+
+    <!-- FORM PIN EV -->
+    <div id="formBattery" class="listing-box shadow-sm p-4 mb-5 rounded-4 bg-white d-none">
+        <h4 class="fw-bold mb-3 text-primary">
+            <i class="fa-solid fa-car-battery me-2"></i>Đăng tin Pin EV
+        </h4>
+
+        <form method="post" enctype="multipart/form-data" th:action="@{/member/listings/create/battery}">
+            
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Hãng pin</label>
+                    <input name="brand" class="form-control shadow-sm">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Dung lượng (kWh)</label>
+                    <input name="capacityKWh" class="form-control shadow-sm">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tình trạng</label>
+                <select name="batteryCondition" class="form-select shadow-sm">
+                    <option value="NEW">Mới</option>
+                    <option value="USED">Đã qua sử dụng</option>
+                </select>
+            </div>
+
+            <hr>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tiêu đề tin</label>
+                <input name="listingTitle" class="form-control shadow-sm">
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Mô tả</label>
+                <textarea name="listingDescription" rows="4" class="form-control shadow-sm"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Giá bán (VNĐ)</label>
+                <input name="listingPrice" type="text" class="form-control shadow-sm price-input">
+            </div>
+
+            <!-- ẢNH -->
+            <div class="mb-4">
+                <label class="form-label fw-semibold">Hình ảnh (tối đa 12 ảnh)</label>
+
+                <input id="imagesBattery" name="images" type="file" multiple accept="image/*"
+                       class="form-control shadow-sm">
+
+                <div id="previewBattery" class="image-preview-area mt-3"></div>
+            </div>
+
+            <button class="btn btn-warning px-4 py-2 fw-bold rounded-3">
+                <i class="fa-solid fa-cloud-upload-alt me-2"></i>Đăng tin Pin EV
+            </button>
+        </form>
+    </div>
+
+</section>
+
+<div th:replace="fragments/footer :: footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/header.js}"></script>
+<script th:src="@{/js/listing_create.js}"></script>
+
+</body>
+</html>

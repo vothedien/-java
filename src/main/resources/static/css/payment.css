@@ -1,0 +1,7 @@
+.payment-page {
+    min-height: calc(100vh - 80px);
+}
+
+.payment-page .bg-white {
+    border-radius: 18px;
+}
